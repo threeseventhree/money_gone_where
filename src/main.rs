@@ -12,6 +12,9 @@ use transactions::{transaction_manager::TransactionManager, transaction::Transac
 mod pages;
 use pages::{dashboard::DashboardPage, transactionlist::TransactionListPage, summaries::SummariesPage, settings::SettingsPage};
 
+mod settings;
+use settings::settings::Settings;
+
 const TAILWIND_CSS: Asset = asset!("/assets/tailwind.css");
 fn main() {
     dioxus::launch(App);
@@ -19,6 +22,9 @@ fn main() {
 
 #[component]
 fn App() -> Element {
+    let settings = use_signal(Settings::default);
+    use_context_provider(|| settings);
+
     let pages = vec!["Dashboard".to_string(), "Transaction List".to_string(), "Summaries".to_string(), "Settings".to_string()];
 
     let storage = Storage::new("data/transactions.json");

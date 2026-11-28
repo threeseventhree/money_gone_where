@@ -27,17 +27,6 @@ pub struct TransactionManager {
         self.transactions.push(transaction);
         self.save()
     }
-    pub fn edit_transaction(&mut self, id: Uuid, new_name: String, new_amount: i32) -> Result<(), Box<dyn Error>> {
-        let transaction = self.transactions.iter_mut().find(|transaction| transaction.id == id);
-        match transaction {
-            Some(transaction) => {
-                transaction.name = new_name;
-                transaction.amount = new_amount;
-            },
-            None => return Err("Transaction not found".into())
-        }
-        self.save()
-    }
     pub fn remove_transaction(&mut self, id: Uuid) -> Result<(), Box<dyn Error>> {
         let init_length = self.transactions().len();
         self.transactions.retain(|transaction| transaction.id != id);
