@@ -1,3 +1,5 @@
+use crate::styling::themes::{ThemeStyles, LIGHT, DARK};
+
 #[derive(Clone, PartialEq)]
 pub struct Settings {
     pub is_dark: bool,
@@ -11,6 +13,16 @@ impl Default for Settings {
             is_dark: false,
             currency: "MDL".to_string(),
             threshold: 500,
+        }
+    }
+}
+
+impl Settings {
+    pub fn theme(&self) -> &'static ThemeStyles {
+        if self.is_dark {
+            &DARK
+        } else {
+            &LIGHT
         }
     }
 }

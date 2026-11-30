@@ -26,7 +26,7 @@ pub fn MenuModal(display_menu_modal: Signal<bool>, pages: Vec<String>, current_p
 fn MenuButton(name: String, onclick: EventHandler<String>) -> Element {
     rsx! {
         button {
-            class: "p-4 m-2 font-bold text-xl rounded-xl border border-gray-200",
+            class: "p-4 m-2 font-bold text-xl rounded-xl border bg-white text-black border-gray-200",
             onclick: move |_| onclick.call(name.clone()),
             "{name}"
         }

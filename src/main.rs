@@ -15,6 +15,8 @@ use pages::{dashboard::DashboardPage, transactionlist::TransactionListPage, summ
 mod settings;
 use settings::settings::Settings;
 
+mod styling;
+
 const TAILWIND_CSS: Asset = asset!("/assets/tailwind.css");
 fn main() {
     dioxus::launch(App);
