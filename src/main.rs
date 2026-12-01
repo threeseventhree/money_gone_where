@@ -5,6 +5,7 @@ use components::{transaction_modal::TransactionModal, menu_modal::MenuModal};
 
 mod db;
 use db::storage::Storage;
+use db::settings_storage::SettingsStorage;
 
 mod transactions;
 use transactions::{transaction_manager::TransactionManager, transaction::Transaction, transaction_categories::TransactionCategory};
@@ -24,16 +25,31 @@ fn main() {
 
 #[component]
 fn App() -> Element {
-    let settings = use_signal(Settings::default);
+    let settings_storage = SettingsStorage::new("money_gone_where/data/settings.json");
+    let initial_settings = settings_storage
+        .load_settings()
+        .unwrap_or_else(|error| {
+            eprintln!("Failed to load settings: {error}");
+            Settings::default()
+        });
+    let settings = use_signal(|| initial_settings);
     use_context_provider(|| settings);
 
     let pages = vec!["Dashboard".to_string(), "Transaction List".to_string(), "Summaries".to_string(), "Settings".to_string()];
 
-    let storage = Storage::new("data/transactions.json");
+    let storage = Storage::new("money_gone_where/data/transactions.json");
     let mut manager = use_signal(|| {TransactionManager::new(storage).expect("Failed to load transactions")});
     let display_transaction_modal = use_signal(|| false);
     let display_menu_modal = use_signal(|| false);
     let current_page = use_signal(|| "Dashboard".to_string());
+
+    use_effect(move || {
+        let current_settings = settings();
+    
+        if let Err(error) = settings_storage.save_settings(&current_settings) {
+            eprintln!("Failed to save settings: {error}");
+        }
+    });
 
     let transactions = manager.read().transactions().to_vec();
 

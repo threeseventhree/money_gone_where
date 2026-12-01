@@ -1,6 +1,9 @@
+use serde::{Deserialize, Serialize};
+
 use crate::styling::themes::{ThemeStyles, LIGHT, DARK};
 
-#[derive(Clone, PartialEq)]
+#[derive(Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Settings {
     pub is_dark: bool,
     pub currency: String,
