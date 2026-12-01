@@ -27,7 +27,7 @@ pub fn TransactionCalendarWidget() -> Element {
     }
     rsx! {
         div {
-            class: "p-4 flex flex-col gap-2 border border-gray-200  rounded-2xl m-4 mb-0 mt-2 h-full",
+            class: "p-4 flex flex-col gap-2 border border-gray-200 rounded-2xl m-4 mb-0 mt-2 h-full",
             div {
                 class: "flex flex-col",
 
