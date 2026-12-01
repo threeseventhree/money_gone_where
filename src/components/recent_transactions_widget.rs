@@ -2,9 +2,13 @@ use dioxus::prelude::*;
 use std::cmp::Reverse;
 
 use crate::components::transaction_item::TransactionItem;
+use crate::settings::settings::Settings;
 use crate::transactions::transaction::Transaction;
 #[component]
 pub fn RecentTransactionsWidget(transactions: Vec<Transaction>) -> Element {
+    let mut settings = use_context::<Signal<Settings>>();
+    let styles = settings().theme();
+
     let mut latest: Vec<&Transaction> = transactions.iter().collect();
     latest.sort_by_key(|t| Reverse((t.date, t.time)));
     latest.truncate(3);
@@ -14,7 +18,7 @@ pub fn RecentTransactionsWidget(transactions: Vec<Transaction>) -> Element {
             class: "p-4 flex flex-col gap-2 border border-gray-200 rounded-2xl m-4",
             div {
                 h1 {
-                    class: "text-xl font-bold mb-2",
+                    class: "text-xl font-bold mb-2 {styles.text_primary}",
                     "Recent Transactions"
                 }
             }

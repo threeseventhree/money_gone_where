@@ -4,23 +4,20 @@ use chrono::{Datelike, Local};
 
 use crate::{
     components::{
-        footer::Footer,
-        header::Header,
-        month_selector::MonthSelector,
-        donut_chart::DonutChart,
-        category_legend::CategoryLegend,
-    },
-    transactions::{
-        transaction::Transaction,
+        category_legend::CategoryLegend, donut_chart::DonutChart, footer::Footer, header::Header, month_selector::MonthSelector,
+    }, settings::settings::Settings, transactions::{
         analytics::{
             calculate_monthly_spending,
             calculate_total,
-        },
+        }, transaction::Transaction,
     },
 };
 
 #[component]
 pub fn SummariesPage(display_menu_modal: Signal<bool>, display_transaction_modal: Signal<bool>, transactions: Vec<Transaction>) -> Element {
+    let mut settings = use_context::<Signal<Settings>>();
+    let styles = settings().theme();
+
     let now = Local::now();
     let selected_month = use_signal(|| {(now.month(), now.year())});
     let (month, year) = selected_month();
@@ -32,7 +29,7 @@ pub fn SummariesPage(display_menu_modal: Signal<bool>, display_transaction_modal
     let total = calculate_total(&spending);
     rsx! {
         div {
-            class: "flex flex-col min-h-screen",
+            class: "flex flex-col min-h-screen {styles.background}",
             Header {
                 display_menu_modal
             }
@@ -41,7 +38,7 @@ pub fn SummariesPage(display_menu_modal: Signal<bool>, display_transaction_modal
                 div {
                     class: "flex items-center justify-between",
                     h1 {
-                        class: "font-bold text-2xl mb-2",
+                        class: "font-bold text-2xl mb-2 {styles.text_primary}",
                         "Summary"
                     }
                     MonthSelector {
@@ -49,15 +46,15 @@ pub fn SummariesPage(display_menu_modal: Signal<bool>, display_transaction_modal
                     }
                 }
                 div {
-                    class: "flex flex-col gap-4 p-4 rounded-xl border border-gray-200",
+                    class: "flex flex-col gap-4 p-4 rounded-xl border {styles.border}",
                     DonutChart {
                         spending: spending.clone(),
                         total,
                     }
                     div {
-                        class: "border-t border-gray-200 pt-4",
+                        class: "border-t pt-4 {styles.border}",
                         h2 {
-                            class: "font-bold text-lg mb-4",
+                            class: "font-bold text-lg mb-4 {styles.text_secondary}",
                             "Categories"
                         }
                         CategoryLegend {
@@ -67,13 +64,13 @@ pub fn SummariesPage(display_menu_modal: Signal<bool>, display_transaction_modal
                     }
                 }
                 div {
-                    class: "flex flex-col gap-1 p-4 rounded-xl border border-gray-200",
+                    class: "flex flex-col gap-1 p-4 rounded-xl border {styles.border}",
                     span {
-                        class: "text-sm text-gray-500",
+                        class: "text-sm {styles.text_secondary}",
                         "Total spending"
                     }
                     h2 {
-                        class: "font-bold text-2xl",
+                        class: "font-bold text-2xl {styles.text_primary}",
                         "{total} MDL"
                     }
                 }

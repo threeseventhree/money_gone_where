@@ -7,6 +7,7 @@ pub struct ThemeStyles {
     pub input: &'static str,
     pub text_primary: &'static str,
     pub text_secondary: &'static str,
+    pub text_negative: &'static str,
     pub icon: &'static str,
     pub border: &'static str,
 }
@@ -20,6 +21,7 @@ pub const LIGHT: ThemeStyles = ThemeStyles {
     input: "bg-white",
     text_primary: "text-gray-900",
     text_secondary: "text-gray-500",
+    text_negative: "text-gray-900",
     icon: "text-gray-700",
     border: "border-gray-200",
 };
@@ -32,7 +34,8 @@ pub const DARK: ThemeStyles = ThemeStyles {
     header_button: "bg-gray-900 hover:bg-gray-800",
     input: "bg-gray-900",
     text_primary: "text-gray-100",
-    text_secondary: "text-gray-400",
+    text_secondary: "text-gray-300",
+    text_negative: "text-gray-100",
     icon: "text-gray-300",
     border: "border-gray-800",
 };

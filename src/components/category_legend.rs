@@ -1,13 +1,15 @@
 
 use dioxus::prelude::*;
 
-use crate::transactions::analytics::{
+use crate::{settings::settings::Settings, transactions::analytics::{
     CategorySpending,
     category_color,
-};
+}};
 
 #[component]
 pub fn CategoryLegend(spending: Vec<CategorySpending>, total: i32) -> Element {
+    let mut settings = use_context::<Signal<Settings>>();
+    let styles = settings().theme();
     rsx! {
         div {
             class: "flex flex-col gap-3 w-full",
@@ -30,7 +32,7 @@ pub fn CategoryLegend(spending: Vec<CategorySpending>, total: i32) -> Element {
                                     style: "background-color: {color};"
                                 }
                                 span {
-                                    class: "font-medium text-sm",
+                                    class: "font-medium text-sm {styles.text_primary}",
                                     "{item.category}"
                                 }
                             }
@@ -38,11 +40,11 @@ pub fn CategoryLegend(spending: Vec<CategorySpending>, total: i32) -> Element {
                             div {
                                 class: "flex items-center gap-3",
                                 span {
-                                    class: "font-semibold text-sm",
+                                    class: "font-semibold text-sm {styles.text_primary}",
                                     "{item.amount} MDL"
                                 }
                                 span {
-                                    class: "text-gray-400 text-xs w-12 text-right",
+                                    class: "text-xs w-12 text-right {styles.text_secondary}",
                                     "{percentage:.1}%"
                                 }
                             }

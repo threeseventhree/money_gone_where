@@ -1,8 +1,13 @@
 use dioxus::prelude::*;
 use chrono::{Datelike, Local, Duration};
 
+use crate::settings::settings::Settings;
+
 #[component]
 pub fn TransactionCalendarWidget() -> Element {
+    let mut settings = use_context::<Signal<Settings>>();
+    let styles = settings().theme();
+
     let today = Local::now().date_naive();
     let year = today.year();
     let month = today.month();
@@ -32,12 +37,12 @@ pub fn TransactionCalendarWidget() -> Element {
                 class: "flex flex-col",
 
                 h1 {
-                    class: "text-xl font-bold",
+                    class: "text-xl font-bold {styles.text_primary}",
                     "Transactions Calendar"
                 }
 
                 div {
-                    class: "text-sm font-semibold text-gray-500 mb-1",
+                    class: "text-sm font-semibold text-gray-500 mb-1 {styles.text_secondary}",
                     "{month_name} {year}"
                 }
             }
@@ -57,9 +62,9 @@ pub fn TransactionCalendarWidget() -> Element {
                         if let Some(day) = day {
                             div {
                                 class: if day == today.day() {
-                                    "w-8 h-8 rounded-full flex items-center justify-center bg-black text-white font-bold text-sm"
+                                    "w-8 h-8 rounded-full flex items-center justify-center bg-black font-bold text-sm {styles.input} {styles.text_negative}"
                                 } else {
-                                    "w-8 h-8 rounded-full flex items-center justify-center text-sm text-gray-700 hover:bg-gray-100"
+                                    "w-8 h-8 rounded-full flex items-center justify-center text-sm hover:bg-gray-100 {styles.text_secondary}"
                                 },
 
                                 "{day}"

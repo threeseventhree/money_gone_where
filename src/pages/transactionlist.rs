@@ -5,13 +5,16 @@ use chrono::{NaiveDate, Duration};
 use dioxus_icons::lucide::{ArrowLeft, ArrowRight};
 
 use crate::components::{header::Header, transaction_item::TransactionItem, footer::Footer};
+use crate::settings::settings::Settings;
 use crate::transactions::{transaction::Transaction};
 
 #[component]
 pub fn TransactionListPage(display_menu_modal: Signal<bool>, display_transaction_modal: Signal<bool>, transactions: Vec<Transaction>) -> Element {
+    let mut settings = use_context::<Signal<Settings>>();
+    let styles = settings().theme();
     rsx! {
         div {
-            class: "flex flex-col min-h-screen",
+            class: "flex flex-col min-h-screen {styles.background}",
             Header{
                 display_menu_modal
             }
@@ -26,6 +29,9 @@ pub fn TransactionListPage(display_menu_modal: Signal<bool>, display_transaction
 }
 #[component]
 fn TransactionList(transactions: Vec<Transaction>) -> Element {
+    let mut settings = use_context::<Signal<Settings>>();
+    let styles = settings().theme();
+
     let selected_date = use_signal(|| chrono::Local::now().date_naive());
     let mut filtered_transactions: Vec<Transaction> = transactions
     .iter()
@@ -35,11 +41,11 @@ fn TransactionList(transactions: Vec<Transaction>) -> Element {
     filtered_transactions.sort_by_key(|t| Reverse((t.date, t.time)));
     rsx! {
         div {
-            class: "m-2 p-4 rounded-xl border border-gray-200 flex flex-col flex-1 min-h-0 gap-4",
+            class: "m-2 p-4 rounded-xl border flex flex-col flex-1 min-h-0 gap-4 {styles.border} {styles.background}",
             div {
                 class: "flex flex-col gap-2 ",
                 h1 {
-                    class: "font-bold text-xl",
+                    class: "font-bold text-xl {styles.text_primary}",
                     "Transaction List"
                 }
                 DateNavigator {
@@ -51,7 +57,7 @@ fn TransactionList(transactions: Vec<Transaction>) -> Element {
                     class: "flex-1 flex items-center justify-center",
 
                     p {
-                        class: "text-gray-400 font-medium text-lg",
+                        class: "font-medium text-lg {styles.text_secondary}",
                         "No transactions yet"
                     }
                 }
@@ -75,13 +81,16 @@ fn TransactionList(transactions: Vec<Transaction>) -> Element {
 
 #[component]
 pub fn DateNavigator(mut selected_date: Signal<NaiveDate>) -> Element {
+    let mut settings = use_context::<Signal<Settings>>();
+    let styles = settings().theme();
+
     let date = selected_date().format("%d %B %Y");
     rsx! {
         div {
             class: "flex flex-row justify-between items-center",
 
             h2 {
-                class: "text-gray-500 text-md",
+                class: "text-md {styles.text_secondary}",
                 "{date}"
             }
 
@@ -89,19 +98,27 @@ pub fn DateNavigator(mut selected_date: Signal<NaiveDate>) -> Element {
                 class: "flex flex-row gap-2",
 
                 button {
-                    class: "p-2 rounded-3xl border border-gray-200",
+                    class: "p-2 rounded-3xl border {styles.border}",
                     onclick: move |_| {
                         selected_date.set(selected_date() - Duration::days(1));
                     },
-                    ArrowLeft { size: 20 }
+                    div {
+                        class: "{styles.icon}",
+                        ArrowLeft { size: 20 }
+                    }
+                    
                 }
 
                 button {
-                    class: "p-2 rounded-3xl border border-gray-200",
+                    class: "p-2 rounded-3xl border {styles.border}",
                     onclick: move |_| {
                         selected_date.set(selected_date() + Duration::days(1));
                     },
-                    ArrowRight { size: 20 }
+                    div {
+                        class: "{styles.icon}",
+                        ArrowRight { size: 20 }
+                    }
+                    
                 }
             }
         }

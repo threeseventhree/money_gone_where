@@ -1,8 +1,13 @@
 use dioxus::prelude::*;
 use chrono::{Datelike, Local};
 
+use crate::settings::settings::Settings;
+
 #[component]
 pub fn MonthSelector(selected_month: Signal<(u32, i32)>) -> Element {
+    let mut settings = use_context::<Signal<Settings>>();
+    let styles = settings().theme();
+
     let months = [
         "January",
         "February",
@@ -23,7 +28,7 @@ pub fn MonthSelector(selected_month: Signal<(u32, i32)>) -> Element {
         div {
             class: "flex items-center gap-2",
             select {
-                class: "border border-gray-200 rounded-xl p-2 font-medium",
+                class: "border rounded-xl p-2 font-medium {styles.border} {styles.text_primary}",
                 value: "{selected_month().0}",
                 onchange: move |event| {
                     if let Ok(month) = event.value().parse::<u32>() {
@@ -40,7 +45,7 @@ pub fn MonthSelector(selected_month: Signal<(u32, i32)>) -> Element {
             }
 
             select {
-                class: "border border-gray-200 rounded-xl p-2 font-medium",
+                class: "border rounded-xl p-2 font-medium {styles.border} {styles.text_primary}",
                 value: "{selected_month().1}",
                 onchange: move |event| {
                     if let Ok(year) = event.value().parse::<i32>() {

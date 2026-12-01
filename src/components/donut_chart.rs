@@ -1,15 +1,18 @@
 use dioxus::prelude::*;
 
-use crate::transactions::analytics::{
+use crate::{settings::settings::Settings, transactions::analytics::{
     CategorySpending,
     category_color,
-};
+}};
 
 const RADIUS: f64 = 76.0;
 const CIRCUMFERENCE: f64 = 2.0 * std::f64::consts::PI * RADIUS;
 
 #[component]
 pub fn DonutChart(spending: Vec<CategorySpending>, total: i32) -> Element {
+    let mut settings = use_context::<Signal<Settings>>();
+    let styles = settings().theme();
+
     let mut offset = 0.0;
     let segments: Vec<_> = spending
         .iter()
@@ -63,6 +66,7 @@ pub fn DonutChart(spending: Vec<CategorySpending>, total: i32) -> Element {
                     text_anchor: "middle",
                     font_size: "11",
                     fill: "currentColor",
+                    class: "{styles.text_primary}",
                     "TOTAL SPENT"
                 }
                 text {
@@ -72,6 +76,7 @@ pub fn DonutChart(spending: Vec<CategorySpending>, total: i32) -> Element {
                     font_size: "21",
                     font_weight: "bold",
                     fill: "currentColor",
+                    class: "{styles.text_primary}",
                     "{total}"
                 }
                 text {
@@ -80,6 +85,7 @@ pub fn DonutChart(spending: Vec<CategorySpending>, total: i32) -> Element {
                     text_anchor: "middle",
                     font_size: "11",
                     fill: "currentColor",
+                    class: "{styles.text_secondary}",
                     "MDL"
                 }
             }
