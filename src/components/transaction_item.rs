@@ -32,7 +32,7 @@ pub fn TransactionItem(name: Option<String>, amount: Option<i32>, category: Opti
 
                         p {
                             class: "text-sm {styles.text_secondary}",
-                            "• {amount} MDL"
+                            "• {amount} {settings().currency}"
                         }
                     }
                 }

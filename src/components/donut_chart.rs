@@ -86,7 +86,7 @@ pub fn DonutChart(spending: Vec<CategorySpending>, total: i32) -> Element {
                     font_size: "11",
                     fill: "currentColor",
                     class: "{styles.text_secondary}",
-                    "MDL"
+                    "{settings().currency}"
                 }
             }
         }

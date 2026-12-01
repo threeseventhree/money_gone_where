@@ -41,7 +41,7 @@ pub fn CategoryLegend(spending: Vec<CategorySpending>, total: i32) -> Element {
                                 class: "flex items-center gap-3",
                                 span {
                                     class: "font-semibold text-sm {styles.text_primary}",
-                                    "{item.amount} MDL"
+                                    "{item.amount} {settings().currency}"
                                 }
                                 span {
                                     class: "text-xs w-12 text-right {styles.text_secondary}",

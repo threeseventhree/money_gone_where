@@ -71,7 +71,7 @@ pub fn SummariesPage(display_menu_modal: Signal<bool>, display_transaction_modal
                     }
                     h2 {
                         class: "font-bold text-2xl {styles.text_primary}",
-                        "{total} MDL"
+                        "{total} {settings().currency}"
                     }
                 }
             }

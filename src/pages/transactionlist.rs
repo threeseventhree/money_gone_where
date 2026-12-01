@@ -43,7 +43,7 @@ fn TransactionList(transactions: Vec<Transaction>) -> Element {
         div {
             class: "m-2 p-4 rounded-xl border flex flex-col flex-1 min-h-0 gap-4 {styles.border} {styles.background}",
             div {
-                class: "flex flex-col gap-2 ",
+                class: "flex flex-col",
                 h1 {
                     class: "font-bold text-xl {styles.text_primary}",
                     "Transaction List"
