@@ -4,7 +4,7 @@ use crate::settings::settings::Settings;
 
 #[component]
 pub fn TransactionItem(name: Option<String>, amount: Option<i32>, category: Option<String>, date: Option<String>) -> Element {
-    let mut settings = use_context::<Signal<Settings>>();
+    let settings = use_context::<Signal<Settings>>();
     let styles = settings().theme();
     rsx! {
         div {

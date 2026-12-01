@@ -5,7 +5,7 @@ use crate::{settings::settings::Settings, transactions::transaction_categories::
 
 #[component]
 pub fn TransactionModal(add_transaction: EventHandler<(String, String, TransactionCategory)>, display_transaction_modal: Signal<bool>) -> Element {
-    let mut settings = use_context::<Signal<Settings>>();
+    let settings = use_context::<Signal<Settings>>();
     let styles = settings().theme();
 
     let mut name = use_signal(String::new);

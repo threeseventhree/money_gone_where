@@ -3,7 +3,7 @@ use crate::{components::header::Header, settings::settings::Settings};
 
 #[component]
 pub fn MenuModal(display_menu_modal: Signal<bool>, pages: Vec<String>, current_page: Signal<String>) -> Element {
-    let mut settings = use_context::<Signal<Settings>>();
+    let settings = use_context::<Signal<Settings>>();
     let styles = settings().theme();
     rsx! {
         div {
@@ -26,7 +26,7 @@ pub fn MenuModal(display_menu_modal: Signal<bool>, pages: Vec<String>, current_p
 }
 #[component]
 fn MenuButton(name: String, onclick: EventHandler<String>) -> Element {
-    let mut settings = use_context::<Signal<Settings>>();
+    let settings = use_context::<Signal<Settings>>();
     let styles = settings().theme();
     rsx! {
         button {

@@ -4,7 +4,7 @@ use crate::{components::{footer::Footer, header::Header, recent_transactions_wid
 
 #[component]
 pub fn DashboardPage(display_menu_modal: Signal<bool>, transactions: Vec<Transaction>, display_transaction_modal: Signal<bool>) -> Element {
-    let mut settings = use_context::<Signal<Settings>>();
+    let settings = use_context::<Signal<Settings>>();
     let styles = settings().theme();
     rsx! {
         div {

@@ -5,7 +5,7 @@ use crate::settings::settings::Settings;
 
 #[component]
 pub fn Header(display_menu_modal: Signal<bool>) -> Element {
-    let mut settings = use_context::<Signal<Settings>>();
+    let settings = use_context::<Signal<Settings>>();
     let styles = settings().theme();
     rsx! {
         div {

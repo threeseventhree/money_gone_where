@@ -6,7 +6,7 @@ use crate::settings::settings::Settings;
 use crate::transactions::transaction::Transaction;
 #[component]
 pub fn RecentTransactionsWidget(transactions: Vec<Transaction>) -> Element {
-    let mut settings = use_context::<Signal<Settings>>();
+    let settings = use_context::<Signal<Settings>>();
     let styles = settings().theme();
 
     let mut latest: Vec<&Transaction> = transactions.iter().collect();

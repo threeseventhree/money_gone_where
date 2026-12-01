@@ -10,7 +10,7 @@ use crate::transactions::{transaction::Transaction};
 
 #[component]
 pub fn TransactionListPage(display_menu_modal: Signal<bool>, display_transaction_modal: Signal<bool>, transactions: Vec<Transaction>) -> Element {
-    let mut settings = use_context::<Signal<Settings>>();
+    let settings = use_context::<Signal<Settings>>();
     let styles = settings().theme();
     rsx! {
         div {
@@ -29,7 +29,7 @@ pub fn TransactionListPage(display_menu_modal: Signal<bool>, display_transaction
 }
 #[component]
 fn TransactionList(transactions: Vec<Transaction>) -> Element {
-    let mut settings = use_context::<Signal<Settings>>();
+    let settings = use_context::<Signal<Settings>>();
     let styles = settings().theme();
 
     let selected_date = use_signal(|| chrono::Local::now().date_naive());
@@ -81,7 +81,7 @@ fn TransactionList(transactions: Vec<Transaction>) -> Element {
 
 #[component]
 pub fn DateNavigator(mut selected_date: Signal<NaiveDate>) -> Element {
-    let mut settings = use_context::<Signal<Settings>>();
+    let settings = use_context::<Signal<Settings>>();
     let styles = settings().theme();
 
     let date = selected_date().format("%d %B %Y");

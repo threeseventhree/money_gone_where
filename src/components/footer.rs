@@ -5,7 +5,7 @@ use crate::settings::settings::Settings;
 
 #[component]
 pub fn Footer(display_transaction_modal: Signal<bool>) -> Element {
-    let mut settings = use_context::<Signal<Settings>>();
+    let settings = use_context::<Signal<Settings>>();
     let styles = settings().theme();
     rsx! {
         div {

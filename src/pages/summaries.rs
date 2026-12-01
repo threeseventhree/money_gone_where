@@ -15,7 +15,7 @@ use crate::{
 
 #[component]
 pub fn SummariesPage(display_menu_modal: Signal<bool>, display_transaction_modal: Signal<bool>, transactions: Vec<Transaction>) -> Element {
-    let mut settings = use_context::<Signal<Settings>>();
+    let settings = use_context::<Signal<Settings>>();
     let styles = settings().theme();
 
     let now = Local::now();

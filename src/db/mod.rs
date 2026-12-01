@@ -1,2 +1,2 @@
 pub mod storage;
-pub mod setting_storage;
+pub mod settings_storage;

@@ -5,7 +5,7 @@ use crate::settings::settings::Settings;
 
 #[component]
 pub fn TransactionCalendarWidget() -> Element {
-    let mut settings = use_context::<Signal<Settings>>();
+    let settings = use_context::<Signal<Settings>>();
     let styles = settings().theme();
 
     let today = Local::now().date_naive();

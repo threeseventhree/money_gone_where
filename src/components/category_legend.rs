@@ -8,7 +8,7 @@ use crate::{settings::settings::Settings, transactions::analytics::{
 
 #[component]
 pub fn CategoryLegend(spending: Vec<CategorySpending>, total: i32) -> Element {
-    let mut settings = use_context::<Signal<Settings>>();
+    let settings = use_context::<Signal<Settings>>();
     let styles = settings().theme();
     rsx! {
         div {

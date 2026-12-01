@@ -27,10 +27,10 @@ pub struct TransactionManager {
         self.transactions.push(transaction);
         self.save()
     }
-    pub fn remove_transaction(&mut self, id: Uuid) -> Result<(), Box<dyn Error>> {
-        let init_length = self.transactions().len();
-        self.transactions.retain(|transaction| transaction.id != id);
-        if self.transactions.len() == init_length { return Err("Transaction not found".into()); }
-        self.save()
-    }
+    // pub fn remove_transaction(&mut self, id: Uuid) -> Result<(), Box<dyn Error>> {
+    //     let init_length = self.transactions().len();
+    //     self.transactions.retain(|transaction| transaction.id != id);
+    //     if self.transactions.len() == init_length { return Err("Transaction not found".into()); }
+    //     self.save()
+    // }
 }

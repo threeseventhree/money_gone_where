@@ -10,7 +10,7 @@ const CIRCUMFERENCE: f64 = 2.0 * std::f64::consts::PI * RADIUS;
 
 #[component]
 pub fn DonutChart(spending: Vec<CategorySpending>, total: i32) -> Element {
-    let mut settings = use_context::<Signal<Settings>>();
+    let settings = use_context::<Signal<Settings>>();
     let styles = settings().theme();
 
     let mut offset = 0.0;
