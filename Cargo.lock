@@ -3176,6 +3176,7 @@ dependencies = [
  "dioxus-icons",
  "serde",
  "serde_json",
+ "sysdirs",
  "uuid",
 ]
 
@@ -5009,6 +5010,17 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.10",
+]
+
+[[package]]
+name = "sysdirs"
+version = "0.10.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ef2db808c3cdb03ab5046d650b53bf6ccefdf47a03d8633ffbdbb619a3dd8579"
+dependencies = [
+ "jni 0.21.1",
+ "ndk-context",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

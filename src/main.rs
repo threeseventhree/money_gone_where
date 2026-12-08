@@ -25,7 +25,8 @@ fn main() {
 
 #[component]
 fn App() -> Element {
-    let settings_storage = SettingsStorage::new("money_gone_where/data/settings.json");
+    let data_dir = db::app_data::app_data_dir().expect("Failed to initialize application storage");
+    let settings_storage = SettingsStorage::new(data_dir.join("settings.json"));
     let initial_settings = settings_storage
         .load_settings()
         .unwrap_or_else(|error| {
@@ -37,7 +38,9 @@ fn App() -> Element {
 
     let pages = vec!["Dashboard".to_string(), "Transaction List".to_string(), "Summaries".to_string(), "Settings".to_string()];
 
-    let storage = Storage::new("money_gone_where/data/transactions.json");
+    
+    let storage = Storage::new(data_dir.join("transactions.json"));
+
     let mut manager = use_signal(|| {TransactionManager::new(storage).expect("Failed to load transactions")});
     let display_transaction_modal = use_signal(|| false);
     let display_menu_modal = use_signal(|| false);
